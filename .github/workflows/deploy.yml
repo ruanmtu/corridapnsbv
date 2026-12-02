@@ -1,4 +1,4 @@
-# Envia o site para a public_html da Hostinger (corridapnsbv.xyz) a cada alteração na main.
+# Envia o site para a public_html da Hostinger (corridapnsbv.xyz); a conta FTP já entra nela a cada alteração na main.
 # Usa os segredos do repositório: FTP_SERVER, FTP_USERNAME e FTP_PASSWORD.
 # Não apaga nada que não veio do repositório: app/config.php, uploads/ e midia/ continuam no servidor.
 name: Publicar na Hostinger
@@ -28,7 +28,7 @@ jobs:
           port: 21
           protocol: ftp
           local-dir: ./
-          server-dir: ./public_html/
+          server-dir: ./
           exclude: |
             **/.git*
             **/.git*/**

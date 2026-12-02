@@ -13,6 +13,6 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Repositório Git (deploy da Hostinger): bloqueia a pasta .git e arquivos do repositório
 RedirectMatch 404 /\.git
-<FilesMatch "^(README\.md|\.gitignore)$">
+<FilesMatch "^(README\.md|\.gitignore|\.ftp-deploy-sync-state\.json)$">
   Require all denied
 </FilesMatch>
