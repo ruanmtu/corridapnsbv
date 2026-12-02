@@ -55,6 +55,11 @@ if (is_post()) {
         q("UPDATE inscricoes SET status = 'pendente', numero = NULL, confirmado_em = NULL, confirmado_por = NULL WHERE id = ?", [$id]);
         log_acao('reabrir_inscricao', '#' . $id . ' ' . $i['nome']);
         flash('info', 'Inscrição voltou para "aguardando pagamento".');
+    } elseif ($acao === 'reenviar_email' && $i['pedido_id']) {
+        [$ok, $msg] = email_reenviar_confirmacao((int)$i['pedido_id']);
+        flash($ok ? 'ok' : 'erro', $msg);
+        $volta = (string)post('voltar');
+        if (str_starts_with($volta, 'admin/inscricoes.php')) redirect($volta);
     } elseif ($acao === 'observacao') {
         q('UPDATE inscricoes SET observacao_admin = ? WHERE id = ?', [post('observacao_admin'), $id]);
         flash('ok', 'Observação salva.');
@@ -154,6 +159,10 @@ admin_header('Inscrição #' . $id);
           <a class="btn" href="<?= e(url('admin/pedido.php?id=' . $i['pedido_id'])) ?>"><?= icone('documento', 18) ?> Abrir pedido e comprovante</a>
           <?php if ($i['status'] === 'confirmada' && $i['numero']): ?>
             <a class="btn btn-gold" target="_blank" href="<?= e(url('comprovante.php?pedido=' . $i['pedido_id'] . '&inscricao=' . $i['id'])) ?>"><?= icone('pdf', 18) ?> Comprovante de inscrição</a>
+            <form method="post" data-confirm-submit="Reenviar o e-mail de confirmação para <?= e($i['conta_email']) ?>?">
+              <?= csrf_field() ?><input type="hidden" name="acao" value="reenviar_email">
+              <button class="btn btn-ok" type="submit"><?= icone('email', 18) ?> Reenviar e-mail de confirmação</button>
+            </form>
           <?php endif; ?>
         <?php endif; ?>
         <?php if ($i['status'] !== 'cancelada'): ?>

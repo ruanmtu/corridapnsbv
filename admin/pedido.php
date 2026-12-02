@@ -38,6 +38,9 @@ if (is_post()) {
             pedido_status_set($id, 'cancelado');
             log_acao('cancelar_pedido', pedido_codigo($id));
             flash('info', 'Pedido cancelado. As vagas foram liberadas.');
+        } elseif ($acao === 'reenviar_email') {
+            [$ok, $msg] = email_reenviar_confirmacao($id);
+            flash($ok ? 'ok' : 'erro', $msg);
         } elseif ($acao === 'observacao') {
             q('UPDATE pedidos SET observacao_admin = ? WHERE id = ?', [post('observacao_admin'), $id]);
             flash('ok', 'Observação salva.');
@@ -59,7 +62,13 @@ admin_header('Pedido ' . pedido_codigo($id), 'Conta: ' . $pd['conta_nome'] . ' �
   <div>
     <div class="card" style="margin:0">
       <div class="toolbar" style="margin-bottom:6px"><h2 style="margin:0">Atletas do pedido</h2><?= pedido_status_label($pd['status']) ?>
-        <?php if ($pd['status'] === 'confirmado'): ?><a class="btn btn-gold btn-sm" style="margin-left:auto" target="_blank" href="<?= e(url('comprovante.php?pedido=' . $id)) ?>"><?= icone('pdf', 16) ?> Comprovante de inscrição (PDF)</a><?php endif; ?></div>
+        <?php if ($pd['status'] === 'confirmado'): ?>
+          <span class="pedido-acoes">
+            <a class="btn btn-gold btn-sm" target="_blank" href="<?= e(url('comprovante.php?pedido=' . $id)) ?>"><?= icone('pdf', 16) ?> Comprovante de inscrição (PDF)</a>
+            <form method="post" data-confirm-submit="Reenviar o e-mail de confirmação para <?= e($pd['conta_email']) ?>?"><?= csrf_field() ?><input type="hidden" name="acao" value="reenviar_email">
+              <button class="btn btn-ok btn-sm" type="submit"><?= icone('email', 16) ?> Reenviar e-mail</button></form>
+          </span>
+        <?php endif; ?></div>
       <div class="table-wrap">
         <table class="tbl">
           <thead><tr><th>Nº</th><th>Atleta</th><th>Modalidade</th><th>Nasc. / idade</th><th>Camisa</th><th class="r">Valor</th><th></th></tr></thead>

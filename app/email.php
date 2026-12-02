@@ -195,6 +195,22 @@ function email_confirmacao_pedido(int $pedidoId): bool
     return email_enviar($pd['conta_email'], $pd['conta_nome'], 'Inscrições confirmadas · ' . setting('evento_nome'), $html, $texto, 'confirmacao', $anexos);
 }
 
+/**
+ * Reenvio manual (Gestão) do e-mail de confirmação com o comprovante de inscrição em PDF atualizado.
+ * Devolve [ok, mensagem para mostrar na tela].
+ */
+function email_reenviar_confirmacao(int $pedidoId): array
+{
+    $pd = pedido_carregar($pedidoId);
+    if (!$pd || $pd['status'] !== 'confirmado') return [false, 'Só é possível reenviar o e-mail de pedidos confirmados.'];
+    if (!email_ativo()) return [false, 'O envio de e-mail está desligado. O administrador liga em Administração › E-mail de envio.'];
+    if (email_confirmacao_pedido($pedidoId)) {
+        log_acao('reenviar_email_confirmacao', pedido_codigo($pedidoId) . ' → ' . $pd['conta_email']);
+        return [true, 'E-mail de confirmação reenviado para ' . $pd['conta_email'] . ', com o comprovante de inscrição atualizado em anexo.'];
+    }
+    return [false, 'Não foi possível enviar o e-mail para ' . $pd['conta_email'] . '. Veja o motivo em Administração › E-mail de envio › Últimos envios.'];
+}
+
 /** Ficha corrigida pela organização: manda o comprovante de inscrição novo daquele atleta. */
 function email_inscricao_atualizada(int $pedidoId, int $inscricaoId): bool
 {

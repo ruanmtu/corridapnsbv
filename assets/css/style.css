@@ -1121,3 +1121,17 @@ html{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .mod-encerrada .mod-preco{opacity:.6}
 .ficha-editar{border-top:4px solid var(--gold,#c9a64b)}
 .mod-faixa-encerrada{top:16px;right:16px;transform:none;padding:6px 12px;border-radius:999px;font-size:.7rem;letter-spacing:.06em}
+.pedido-acoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pedido-acoes form{margin:0}
+@media (max-width:600px){.pedido-acoes{margin-left:0;width:100%}.pedido-acoes>*{flex:1 1 100%}.pedido-acoes .btn{width:100%;justify-content:center}}
+/* Colunas de grade não esticam além da tela no celular */
+.grid>*,.painel-grid>*{min-width:0}
+.toolbar{flex-wrap:wrap}
+.pedido-grid>*{min-width:0}
+@media (max-width:900px){.pedido-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:600px){
+  .summary{width:100%;table-layout:fixed}
+  .summary td{white-space:normal;overflow-wrap:anywhere}
+  .summary td:last-child{width:40%;text-align:right}
+}
+@media (max-width:600px){.summary tr.total td{white-space:normal!important;font-size:1rem}.summary tr.total td:last-child{font-size:1.15rem}}

@@ -76,7 +76,13 @@ admin_header('Inscrições');
         <td><?= e(fone_fmt($i['telefone'])) ?><br><span class="muted small"><?= e($i['email']) ?></span></td>
         <td class="r"><?= money($i['valor_final']) ?><?= $i['cupom_codigo'] ? '<br><span class="muted small">' . e($i['cupom_codigo']) . '</span>' : '' ?></td>
         <td><?= status_label($i['status']) ?></td>
-        <td class="actions"><?php if ($i['status'] === 'em_analise' && $i['pedido_id']): ?><a class="btn btn-sm" href="<?= e(url('admin/pedido.php?id=' . $i['pedido_id'])) ?>">Conferir pedido</a><?php else: ?><a class="btn btn-sm btn-light" href="<?= e(url('admin/inscricao.php?id=' . $i['id'])) ?>">Abrir</a><?php endif; ?></td>
+        <td class="actions"><?php if ($i['status'] === 'em_analise' && $i['pedido_id']): ?><a class="btn btn-sm" href="<?= e(url('admin/pedido.php?id=' . $i['pedido_id'])) ?>">Conferir pedido</a><?php else: ?><a class="btn btn-sm btn-light" href="<?= e(url('admin/inscricao.php?id=' . $i['id'])) ?>">Abrir</a><?php endif; ?>
+          <?php if ($i['status'] === 'confirmada' && $i['pedido_id']): ?>
+            <form method="post" action="<?= e(url('admin/inscricao.php?id=' . $i['id'])) ?>" data-confirm-submit="Reenviar o e-mail de confirmação de <?= e($i['nome']) ?>?">
+              <?= csrf_field() ?><input type="hidden" name="acao" value="reenviar_email"><input type="hidden" name="voltar" value="admin/inscricoes.php<?= $qs ? '?' . e($qs) : '' ?>">
+              <button class="btn btn-sm btn-light" type="submit" title="Reenviar e-mail de confirmação"><?= icone('email', 16) ?> E-mail</button>
+            </form>
+          <?php endif; ?></td>
       </tr>
     <?php endforeach; ?>
     <?php if (!$lista): ?><tr><td colspan="10" class="muted center">Nenhuma inscrição encontrada.</td></tr><?php endif; ?>
