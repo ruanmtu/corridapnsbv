@@ -1,0 +1,18 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Força HTTPS (ative o SSL gratuito no hPanel antes)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<FilesMatch "\.(sql|md|log|ini)$">
+  Require all denied
+</FilesMatch>
+
+# Repositório Git (deploy da Hostinger): bloqueia a pasta .git e arquivos do repositório
+RedirectMatch 404 /\.git
+<FilesMatch "^(README\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>

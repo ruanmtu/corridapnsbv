@@ -1,0 +1,11 @@
+# Configuração do servidor (senha do banco) — fica só na hospedagem
+app/config.php
+
+# Arquivos enviados pelos usuários — ficam só na hospedagem
+uploads/*
+!uploads/.htaccess
+midia/*
+!midia/.htaccess
+
+*.zip
+.DS_Store

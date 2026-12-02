@@ -1,0 +1,8 @@
+# Arquivos públicos (regulamento e imagens). Nenhum script é executado aqui.
+Options -Indexes
+<FilesMatch "\.(php|phtml|phar|php\d|pl|py|cgi|sh|htaccess)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(jpe?g|png|webp|pdf)$">
+  Require all granted
+</FilesMatch>
