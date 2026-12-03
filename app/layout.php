@@ -350,6 +350,7 @@ function admin_menu(): array
     // arquivo => [rótulo, ícone, quem vê, grupo, descrição da página]
     return [
         'index.php'         => ['Visão geral', 'painel', 'todos', 'Acompanhamento', 'Resumo das inscrições, pagamentos e camisetas'],
+        'nova-inscricao.php' => ['Nova inscrição', 'carrinho-mais', 'todos', 'Acompanhamento', 'Inscrever atletas pela gestão, mesmo com as inscrições encerradas'],
         'conferencia.php'   => ['Conferência', 'olho', 'todos', 'Acompanhamento', 'Confira se cada comprovante bate com o valor e o destinatário'],
         'pedidos.php'       => ['Pedidos', 'documento', 'todos', 'Acompanhamento', 'Todos os pedidos do site, pagos ou não'],
         'inscricoes.php'    => ['Inscrições', 'inscricoes', 'todos', 'Acompanhamento', 'Todos os atletas inscritos e relatórios'],

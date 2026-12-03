@@ -180,7 +180,7 @@ function email_confirmacao_pedido(int $pedidoId): bool
            . '<p style="margin:0 0 14px;background:#faf3df;border-radius:10px;padding:10px 12px;font-size:14px;color:#6b5418">📎 O <b>comprovante de inscrição em PDF</b> vai anexado a este e-mail. Apresente-o na retirada do kit.</p>'
            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e6ecf5;border-radius:12px;border-collapse:separate;overflow:hidden">' . $linhas . '</table>'
            . $info
-           . '<p style="margin:16px 0 0;font-size:14px;color:#6b7a93">A organização ainda confere o comprovante do Pix. Se houver algum problema, avisaremos por aqui.</p>';
+           . ($pd['conferencia'] === 'ok' ? '' : '<p style="margin:16px 0 0;font-size:14px;color:#6b7a93">A organização ainda confere o comprovante do Pix. Se houver algum problema, avisaremos por aqui.</p>');
     $link = url('pagamento.php?pedido=' . $pedidoId);
     $html = email_layout('Inscrições confirmadas!', $corpo, ['Ver minhas inscrições', $link]);
     $texto = "Olá! Suas inscrições na " . setting('evento_nome') . " estão confirmadas. O comprovante de inscrição em PDF vai anexado.\n\n" . $txt

@@ -695,17 +695,17 @@ function pedido_status_set(int $id, string $status): void
 }
 
 /** Confirma o pedido: cada atleta recebe seu número de inscrição. */
-function confirmar_pedido(int $id, string $por): void
+function confirmar_pedido(int $id, string $por, ?string $metodo = null, bool $enviarEmail = true): void
 {
     $p = pedido_carregar($id);
     if (!$p || $p['status'] === 'confirmado') return;
-    $metodo = (float)$p['valor_final'] > 0 ? 'pix_manual' : ($p['cupom_codigo'] ? 'cupom' : 'gratuita');
+    $metodo = $metodo ?: ((float)$p['valor_final'] > 0 ? 'pix_manual' : ($p['cupom_codigo'] ? 'cupom' : 'gratuita'));
     foreach ($p['atletas'] as $a) {
         if ($a['status'] === 'cancelada' || $a['status'] === 'confirmada') continue;
         confirmar_inscricao((int)$a['id'], $por, $metodo);
     }
     q("UPDATE pedidos SET status = 'confirmado', confirmado_em = ?, confirmado_por = ? WHERE id = ?", [agora(), $por, $id]);
-    if (function_exists('email_confirmacao_pedido')) email_confirmacao_pedido($id);
+    if ($enviarEmail && function_exists('email_confirmacao_pedido')) email_confirmacao_pedido($id);
 }
 
 /* Pedido pago com Pix e comprovante, ainda não conferido pela gestão (SQL, alias "p"). */

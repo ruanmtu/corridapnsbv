@@ -116,6 +116,7 @@ function gateway_nome(?string $metodo): string
 {
     return [
         'pix_manual' => 'Pix + comprovante', 'cupom' => 'Cupom 100%', 'gratuita' => 'Gratuita', 'manual_admin' => 'Baixa manual',
+        'dinheiro' => 'Dinheiro (em mãos)', 'cortesia' => 'Cortesia', 'pix_gestao' => 'Pix (lançado pela gestão)',
         'pix_efi' => 'Pix (automático)', 'pix_mp' => 'Pix (automático)',
     ][$metodo ?? ''] ?? ($metodo ?: '—');
 }

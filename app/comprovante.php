@@ -124,7 +124,9 @@ function comprovante_pagina(SimplePDF $pdf, array $pd, array $a): void
     $y += 48;
     $valor = money($a['valor_final']) . ((float)$a['desconto'] > 0 ? ' · cupom ' . ($a['cupom_codigo'] ?: '') : '');
     $campo($M, $y, $lm, 'Valor da inscrição', $valor);
-    $forma = (float)$a['valor_final'] > 0 ? 'Pix · chave ' . pix_chave_exibir() : 'Isenta (cupom 100%)';
+    $met = (string)($a['metodo_pagamento'] ?? '');
+    $forma = in_array($met, ['dinheiro', 'cortesia'], true) ? gateway_nome($met)
+           : ((float)$a['valor_final'] > 0 ? 'Pix · chave ' . pix_chave_exibir() : 'Isenta (cupom 100%)');
     $campo($M + $lm + $gap, $y, $lm, 'Forma de pagamento', $forma); $y += 48;
     $campo($M, $y, $lm, 'Comprovante do Pix enviado em', $pd['comprovante_enviado_em'] ? datahora_br($pd['comprovante_enviado_em']) : '—');
     $campo($M + $lm + $gap, $y, $lm, 'Código de autenticação', comprovante_codigo($a)); $y += 48;

@@ -1135,3 +1135,27 @@ html{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
   .summary td:last-child{width:40%;text-align:right}
 }
 @media (max-width:600px){.summary tr.total td{white-space:normal!important;font-size:1rem}.summary tr.total td:last-child{font-size:1.15rem}}
+
+/* Nova inscrição (Gestão) */
+.ni-aviso{display:flex;gap:12px;align-items:flex-start;border-left:4px solid var(--gold,#c9a64b)}
+.ni-aviso>svg{flex:none;color:var(--gold-ink,#8a6a1c);margin-top:2px}
+.ni-mods{display:flex;flex-direction:column;gap:10px}
+.ni-mod{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid #e1e8f2;border-radius:14px;padding:12px 16px;cursor:pointer}
+.ni-mod>div{min-width:0}
+.ni-mod strong{color:var(--navy);font-size:1.05rem}
+.ni-mod input{width:90px;text-align:center;font-size:1.15rem;font-weight:800}
+.ni-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ni-resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:16px;align-items:center}
+.ni-resumo>div{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.ni-resumo small{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#6b7a93;font-weight:700}
+.ni-resumo strong{color:var(--navy);font-size:1.1rem}
+.ni-formas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ni-forma{display:flex;gap:10px;align-items:flex-start;border:1px solid #e1e8f2;border-radius:14px;padding:12px;cursor:pointer}
+.ni-forma:has(input:checked){border-color:var(--navy);background:#f3f6fc;box-shadow:0 0 0 2px rgba(10,42,82,.12)}
+.ni-forma input{margin-top:3px;accent-color:var(--navy)}
+.ni-forma span{display:flex;flex-direction:column;gap:2px}
+.ni-forma b{color:var(--navy)}
+.ni-forma small{color:#6b7a93;font-size:.8rem;line-height:1.35}
+.ni-form .switch-linha{font-weight:600;font-size:.95rem}
+@media (max-width:900px){.ni-formas{grid-template-columns:1fr 1fr}.ni-resumo{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.ni-formas{grid-template-columns:1fr}.ni-resumo{grid-template-columns:1fr}.ni-mod{flex-wrap:wrap}.ni-mod input{width:100%}}
