@@ -63,6 +63,7 @@ admin_header('Visão geral');
     <a class="btn btn-gold btn-sm" href="<?= e(url('admin/pedidos.php')) ?>"><?= icone('documento', 16) ?> Conferir comprovantes<?= $pedAnalise ? ' (' . $pedAnalise . ')' : '' ?></a>
     <a class="btn btn-light btn-sm" href="<?= e(url('admin/inscricoes.php')) ?>"><?= icone('inscricoes', 16) ?> Inscrições</a>
     <a class="btn btn-light btn-sm" target="_blank" href="<?= e(url('admin/relatorio.php?status=confirmada')) ?>"><?= icone('pdf', 16) ?> PDF das confirmadas</a>
+    <a class="btn btn-light btn-sm" target="_blank" href="<?= e(url('admin/kits.php')) ?>"><?= icone('check', 16) ?> Lista de retirada de kits</a>
     <a class="btn btn-light btn-sm" href="<?= e(url('admin/carteira.php')) ?>"><?= icone('carteira', 16) ?> Recebimentos</a>
     <a class="btn btn-light btn-sm" href="<?= e(url('admin/corrida.php')) ?>"><?= icone('corrida', 16) ?> Dados da corrida</a>
   </div>

@@ -1159,3 +1159,8 @@ html{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .ni-form .switch-linha{font-weight:600;font-size:.95rem}
 @media (max-width:900px){.ni-formas{grid-template-columns:1fr 1fr}.ni-resumo{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.ni-formas{grid-template-columns:1fr}.ni-resumo{grid-template-columns:1fr}.ni-mod{flex-wrap:wrap}.ni-mod input{width:100%}}
+
+/* Retirada de kits */
+.kits-barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid #e1e8f2;border-left:4px solid var(--gold,#c9a64b);border-radius:14px;padding:10px 14px;margin:0 0 14px}
+.kits-rot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-right:auto;color:var(--navy)}
+@media (max-width:600px){.kits-barra .btn{flex:1 1 100%;justify-content:center}}

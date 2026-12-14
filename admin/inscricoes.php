@@ -57,6 +57,12 @@ admin_header('Inscrições');
     <a class="btn btn-light btn-sm" href="<?= e(url('admin/exportar.php?' . $qs)) ?>">Baixar planilha (Excel/CSV)</a>
   </div>
 </div>
+<?php $qk = !empty($f['modalidade']) ? '&modalidade=' . (int)$f['modalidade'] : ''; ?>
+<div class="kits-barra">
+  <span class="kits-rot"><?= icone('check', 18) ?> <b>Retirada de kits</b> <span class="muted small">confirmadas e pagas · ordem alfabética · com assinatura<?= !empty($f['modalidade']) ? ' · só a modalidade filtrada' : '' ?></span></span>
+  <a class="btn btn-sm" target="_blank" href="<?= e(url('admin/kits.php?formato=pdf' . $qk)) ?>"><?= icone('pdf', 16) ?> Lista para imprimir (PDF)</a>
+  <a class="btn btn-ok btn-sm" href="<?= e(url('admin/kits.php?formato=xlsx' . $qk)) ?>"><?= icone('grafico', 16) ?> Planilha Excel (editável)</a>
+</div>
 
 <div class="table-wrap">
   <table class="tbl">
